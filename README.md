@@ -1,4 +1,6 @@
 # ระบบออกและตรวจสอบใบรับรองดิจิทัล (CSI301)
+
+> โปรเจกต์การศึกษา CSI301 ใช้ Sepolia testnet เท่านั้น ไม่มีเงินจริง ไม่ขอ seed phrase หรือ private key
 Blockchain Digital Certificate Verification System - SkillTrust Academy
 
 - รหัสนักศึกษา: 66088226
