@@ -101,6 +101,7 @@ async function connect() {
   const signer = await new ethers.BrowserProvider(wallet).getSigner();
   account = await signer.getAddress();
   writeContract = new ethers.Contract(readContract().target, ABI, signer);
+  reader_ = writeContract; // อ่านผ่าน node เดียวกับที่ส่ง transaction ข้อมูลจึงไม่ล้าหลัง
 
   const [admin, isIssuer] = await Promise.all([readContract().admin(), readContract().issuers(account)]);
   $("account").textContent = account;
