@@ -1,12 +1,13 @@
 // ทดสอบกฎทางธุรกิจของ CertificateRegistry บน Remix VM (ethers v5 ใน Remix)
 (async () => {
-  const art = JSON.parse(await remix.call('fileManager', 'readFile', 'contracts/artifacts/CertificateRegistry.json'));
+  const result = await remix.call('solidity', 'getCompilationResult');
+  const art = result.data.contracts['contracts/CertificateRegistry.sol'].CertificateRegistry;
   const provider = new ethers.providers.Web3Provider(web3Provider);
   const accounts = await provider.listAccounts();
   const admin = provider.getSigner(0);
   const other = provider.getSigner(1);
   const student = accounts[2];
-  const c = await (await new ethers.ContractFactory(art.abi, art.data.bytecode.object, admin).deploy()).deployed();
+  const c = await (await new ethers.ContractFactory(art.abi, art.evm.bytecode.object, admin).deploy()).deployed();
   let pass = 0, fail = 0;
   const check = (name, ok) => { ok ? pass++ : fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name); };
   const reverts = async (name, call) => {
