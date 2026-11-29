@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillTrust Certificate - CSI301</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="no-print">
+      <h1>SkillTrust Academy</h1>
+      <p>ระบบออกและตรวจสอบใบรับรองดิจิทัล (Sepolia)</p>
+      <p>รหัสนักศึกษา: <strong>66088226</strong> · ชื่อ-สกุล: <strong>กันณพิช เบ้าศรี</strong></p>
+    </header>
+
+    <div class="wallet no-print">
+      <button id="connect">Connect MetaMask</button>
+      <div>
+        <span id="account" class="mono">ยังไม่ได้เชื่อมต่อ</span>
+        <span id="role" class="badge">ผู้ใช้ทั่วไป</span>
+      </div>
+      <a id="etherscan" target="_blank" rel="noopener">ดู Smart Contract บน Etherscan</a>
+    </div>
+
+    <nav class="no-print">
+      <button data-tab="verify" class="active">ตรวจสอบ</button>
+      <button data-tab="mine">ใบรับรองของฉัน</button>
+      <button data-tab="issue">ออก / เพิกถอน</button>
+      <button data-tab="admin">ผู้ดูแลระบบ</button>
+    </nav>
+
+    <p id="status" class="no-print" role="status"></p>
+
+    <section id="tab-verify" class="tab">
+      <div class="card no-print">
+        <h2>ตรวจสอบใบรับรอง</h2>
+        <form id="verifyForm">
+          <label for="verifyId">รหัสใบรับรอง</label>
+          <input id="verifyId" class="mono" placeholder="ST-2026-XXXXXXXX" required>
+          <label for="verifyFile">ไฟล์ใบรับรอง (.json) เพื่อตรวจว่าชื่อและรายละเอียดไม่ถูกแก้ไข</label>
+          <input id="verifyFile" type="file" accept=".json,application/json">
+          <details>
+            <summary>หรือวางข้อความในไฟล์ใบรับรอง</summary>
+            <textarea id="verifyText" rows="6" class="mono"></textarea>
+          </details>
+          <button type="submit">ตรวจสอบ</button>
+        </form>
+        <button id="scan" type="button" class="secondary">สแกน QR Code</button>
+        <div id="reader"></div>
+      </div>
+      <div id="verifyResult" class="no-print"></div>
+    </section>
+
+    <section id="tab-mine" class="tab" hidden>
+      <div class="card">
+        <h2>ใบรับรองที่ผูกกับ Wallet ของฉัน</h2>
+        <button id="loadMine" type="button">โหลดรายการ</button>
+        <div id="mineList"></div>
+      </div>
+    </section>
+
+    <section id="tab-issue" class="tab" hidden>
+      <div class="card no-print">
+        <h2>ออกใบรับรอง</h2>
+        <form id="issueForm">
+          <label for="issueCourse">หลักสูตร</label>
+          <select id="issueCourse" required></select>
+          <label for="recipientName">ชื่อ-สกุลผู้รับ (ไม่ถูกส่งขึ้น Blockchain)</label>
+          <input id="recipientName" required maxlength="120">
+          <label for="recipientWallet">Wallet ของผู้รับ</label>
+          <input id="recipientWallet" class="mono" placeholder="0x..." required>
+          <label for="certId">รหัสใบรับรอง (ห้ามซ้ำ ห้ามใส่ข้อมูลส่วนบุคคล)</label>
+          <input id="certId" class="mono" required maxlength="40">
+          <button type="submit">ออกใบรับรอง</button>
+        </form>
+      </div>
+      <div class="card no-print">
+        <h2>เพิกถอนใบรับรอง</h2>
+        <form id="revokeForm">
+          <label for="revokeId">รหัสใบรับรอง</label>
+          <input id="revokeId" class="mono" required>
+          <label for="revokeReason">เหตุผล (เปิดเผยบน Blockchain ห้ามใส่ข้อมูลส่วนบุคคล)</label>
+          <input id="revokeReason" required maxlength="120">
+          <button type="submit" class="danger">เพิกถอน</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="tab no-print" hidden>
+      <div class="card">
+        <h2>ลงทะเบียนหลักสูตร</h2>
+        <form id="courseForm">
+          <label for="courseCode">รหัสหลักสูตร</label>
+          <input id="courseCode" placeholder="AI101" required maxlength="20">
+          <label for="courseName">ชื่อหลักสูตร</label>
+          <input id="courseName" placeholder="Introduction to AI" required maxlength="100">
+          <label for="courseDetails">รายละเอียดการอบรม</label>
+          <textarea id="courseDetails" rows="3" maxlength="300"></textarea>
+          <button type="submit">สร้างหลักสูตร</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>สิทธิ์ผู้ออกใบรับรอง</h2>
+        <form id="issuerForm">
+          <label for="issuerAddress">Wallet</label>
+          <input id="issuerAddress" class="mono" placeholder="0x..." required>
+          <button type="submit" name="allow" value="true">ให้สิทธิ์</button>
+          <button type="submit" name="allow" value="false" class="danger">ถอนสิทธิ์</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>หลักสูตรทั้งหมด</h2>
+        <div id="courseList">-</div>
+      </div>
+    </section>
+
+    <!-- ใบรับรองสำหรับพิมพ์ / บันทึกเป็น PDF -->
+    <div id="certificate" hidden>
+      <div class="paper">
+        <p class="brand">SkillTrust Academy</p>
+        <h2>Certificate of Completion</h2>
+        <p>มอบให้แก่</p>
+        <p id="paperName" class="name"></p>
+        <p>ผ่านการอบรมหลักสูตร</p>
+        <p id="paperCourse" class="course"></p>
+        <p id="paperDate"></p>
+        <div id="qr"></div>
+        <p id="paperId" class="mono"></p>
+      </div>
+      <div class="no-print actions">
+        <button id="download" type="button">ดาวน์โหลดไฟล์ใบรับรอง (.json)</button>
+        <button id="print" type="button" class="secondary">พิมพ์ / บันทึกเป็น PDF</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
