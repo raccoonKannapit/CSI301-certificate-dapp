@@ -4,7 +4,7 @@ Blockchain Digital Certificate Verification System - SkillTrust Academy
 - รหัสนักศึกษา: 66088226
 - ชื่อ-สกุล: กันณพิช เบ้าศรี
 - เว็บไซต์: https://raccoonkannapit.github.io/CSI301-certificate-dapp/
-- Smart Contract (Sepolia): `__ADDRESS__`
+- Smart Contract (Sepolia): `0x6159D5D2552EC1B93dc4Ccf523046254dF17bA58`
 
 ## ฟังก์ชัน
 1. ลงทะเบียนหลักสูตร (ผู้ดูแลระบบ)
